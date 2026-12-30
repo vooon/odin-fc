@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Build and test
+        run: ODIN_RUNTIME=docker ./build.sh test
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: firmware/dshot-core/sim/go.mod
+          cache: false
+      # The program was built by the step before.
+      - name: Simulate the 8051
+        working-directory: firmware/dshot-core/sim
+        run: go test -count=1 -v .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: build/*/firmware.itb
