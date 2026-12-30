@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 //
 // What the firmware tells about itself, at the start of the shared memory
 // (0x8ff00000). This core is the only writer. Provisional: the messages

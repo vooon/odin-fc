@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 //
 // Self-test under QEMU. tests/qemu.sh puts the number of the test into
 // memory, and stale data everywhere the firmware does not load.

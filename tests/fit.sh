@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # What U-Boot's "rtcore start" and the updater rely on in a firmware FIT.
 set -eu
 itb=$1

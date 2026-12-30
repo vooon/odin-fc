@@ -1,4 +1,4 @@
-; SPDX-License-Identifier: GPL-2.0-or-later
+; SPDX-License-Identifier: Apache-2.0
 ;
 ; The loops of the dshot-core whose machine cycles count. Called from dshot_core.c.
 

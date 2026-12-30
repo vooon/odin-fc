@@ -53,5 +53,5 @@ whose heartbeat moves.
 
 ## Licence
 
-GPL-2.0-or-later. FreeRTOS is under the MIT licence. See also
+Apache-2.0. FreeRTOS is under the MIT licence. See also
 [ETHICAL_USE.md](ETHICAL_USE.md).

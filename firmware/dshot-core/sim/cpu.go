@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 
 // Package sim runs the dshot-core's 8051 program against modelled hardware and
 // counts clocks of 300 MHz. The core is a Synopsys DW8051: its databook's cycle

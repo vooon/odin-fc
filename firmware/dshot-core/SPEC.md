@@ -460,7 +460,7 @@ allows the same. Which rate per motor the RPM filter needs is open.
 - No published decoder without timer capture, DMA or PIO was found (one web
   search, not exhaustive).
 - Licences: Bluejay, Betaflight and ArduPilot are GPL version 3. Copying code
-  from them would move ours (GPL-2.0-or-later) to version 3; ideas do not.
+  from them would put ours (Apache-2.0) under the GPL too; ideas do not.
 
 ### 7.3 Signal loss with an idle-high line
 

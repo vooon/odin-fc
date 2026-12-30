@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 //
 // DShot frames for the program on the 8051 (firmware/dshot-core/SPEC.md) and
 // the motor map of a board. No hardware access in here.

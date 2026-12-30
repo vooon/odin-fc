@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # dshot-core firmware for the SG2002's 8051. Fedora prefixes SDCC's tools.
 SDCC := $(firstword $(shell command -v sdcc sdcc-sdcc))
 SDAS := $(firstword $(shell command -v sdas8051 sdcc-sdas8051))

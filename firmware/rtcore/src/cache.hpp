@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 //
 // The two cores share no cache. What Linux is to see has to be written back;
 // what Linux wrote has to be invalidated before it is read. QEMU has no

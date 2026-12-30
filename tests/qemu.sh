@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 #
 # Start the firmware as the board does: the plain binary at its address, with
 # garbage in the rest of its memory and in the shared block.

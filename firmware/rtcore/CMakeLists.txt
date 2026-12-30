@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.30)
 project(odin-rtcore C CXX ASM)
 
