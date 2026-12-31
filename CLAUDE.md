@@ -12,9 +12,9 @@ are and how to build and test them.
 - **Structure:** libraries as in ArduPilot, one per subject; topics from
   `.msg` files connect them. The topic bus is our own, after the idea of PX4's
   uORB, not a port: the same exchange rules inside a process, between Linux
-  processes, and between the cores (shared memory, mailbox as a doorbell). A task reads topics, calls a library,
-  publishes the result; a library does not know topics. Keep it as simple as
-  Flix: static topics, few tasks.
+  processes, and between the cores (shared memory, mailbox as a doorbell). A
+  task reads topics, calls a library, publishes the result; a library does not
+  know topics. Keep it as simple as Flix: static topics, few tasks.
 - **Trust nothing this run did not write.** Lengths, indices and pointers from
   registers, from the FIT, from the other core or from memory not yet
   initialised are checked against a bound. RAM and the mailbox keep their
