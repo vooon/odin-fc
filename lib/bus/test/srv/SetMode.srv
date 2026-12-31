@@ -1,0 +1,6 @@
+uint8 ACRO=1
+uint8 STAB=2
+uint8 mode
+---
+uint8 mode        # in force now
+uint32 changes

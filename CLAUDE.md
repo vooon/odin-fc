@@ -29,6 +29,12 @@ are and how to build and test them.
   Linux. A port has one output register, so two writers damage each other.
 - FreeRTOS's assembly does not read `FreeRTOSConfig.h`. An option it needs
   goes on the command line (`firmware/rtcore/CMakeLists.txt`).
+- Linear algebra is Eigen, through `odin/eigen.hpp` and never directly. Its
+  types cannot be fields of a message; `view(field)` works in the field's own
+  memory. Code that uses it is built without `-ffreestanding`, in a target of
+  its own (`eigen_code`).
+- What connects tasks goes into a wiring file, not into code. A node uses the
+  ends in its `odin/node/<node>.hpp` and nothing of another node.
 - QEMU models neither caches nor timing. A passing test says nothing about a
   missing cache clean or a late frame.
 - Never write to a board's storage without the owner's explicit go-ahead.
@@ -41,6 +47,7 @@ are and how to build and test them.
 ## Next, in the order the owner gave (2026-12-30)
 
 1. Messages between the small core and Linux: `.msg` files and a generator in
-   Python.
+   Python. Done: the bus inside one program (`lib/bus/`). To do: between Linux
+   processes, then between the cores.
 2. A small hardware layer for DShot with two backends: simulated for SITL, and
    the 8051. ArduPilot's structure and Flix are to be looked at for it.

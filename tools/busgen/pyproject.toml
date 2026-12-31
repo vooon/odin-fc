@@ -1,0 +1,18 @@
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[project]
+name = "odin-busgen"
+version = "0.1.0"
+description = "Generator of Odin's topic bus: messages, services and static wiring to C++"
+license = "Apache-2.0"
+requires-python = ">=3.14"
+dependencies = ["PyYAML>=6"]
+
+[project.scripts]
+odin-busgen = "odin_busgen.__main__:main"
+
+[tool.uv.build-backend]
+module-name = "odin_busgen"
+module-root = "python"

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# The wiring of the tests, on a PC (all in one program) and under QEMU.
+version: 1
+domains:
+  rtcore: {kind: freertos}
+nodes:
+  imu: {domain: rtcore}
+  control: {domain: rtcore}
+  logger: {domain: rtcore}
+  commander: {domain: rtcore}
+topics:
+  attitude: {msg: Attitude, kind: state, from: imu, to: {control: wake, logger: {max_rate: 50}, commander: poll}}
+  event: {msg: Event, kind: queue, depth: 4, from: control, to: {logger: poll, commander: poll}}
+services:
+  set_mode: {srv: SetMode, server: control, clients: [commander, logger], depth: 2, timeout_ms: 20, attempts: 3}
+  ping: {srv: Ping, server: imu, clients: [commander], timeout_ms: 20, attempts: 1}

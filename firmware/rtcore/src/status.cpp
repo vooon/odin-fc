@@ -83,6 +83,11 @@ extern "C" void odin_assert_failed(const char* file, int) {
     odin::fault(odin::FaultKind::assertion, 0, file);
 }
 
+// Of assert(), which Eigen uses for its checks.
+extern "C" void __assert_fail(const char* expression, const char*, int, const char*) {
+    odin::fault(odin::FaultKind::assertion, 0, expression);
+}
+
 extern "C" void vApplicationStackOverflowHook(TaskHandle_t, char*) {
     odin::fault(odin::FaultKind::stack_overflow, 0, nullptr);
 }

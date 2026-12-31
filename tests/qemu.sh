@@ -35,11 +35,22 @@ expect() { # number, description, text
 	echo
 	case $out in
 	*"$3"*) ;;
-	*) echo "qemu.sh: $2: expected '$3', exit code $code" >&2; exit 1 ;;
+	*) echo "qemu.sh: $2: expected '$3', exit code $code"; return 1 ;;
 	esac
 }
-expect 0 "start, tick, FPU" PASS
-expect 1 "illegal instruction" "FAULT kind 0x0000000000000001 mcause 0x0000000000000002"
-expect 2 "index out of bounds" "FAULT kind 0x0000000000000003"
-expect 3 "stack overflow" "FAULT kind 0x0000000000000004"
+pids=
+start() { # number, description, text
+	expect "$@" > "$tmp/$1.out" &
+	pids="$pids $!"
+}
+start 0 "start, tick, FPU, bus" PASS
+start 1 "illegal instruction" "FAULT kind 0x0000000000000001 mcause 0x0000000000000002"
+start 2 "index out of bounds" "FAULT kind 0x0000000000000003"
+start 3 "stack overflow" "FAULT kind 0x0000000000000004"
+failed=
+for p in $pids; do
+	wait "$p" || failed=1
+done
+cat "$tmp"/*.out
+[ -z "$failed" ] || exit 1
 echo "qemu: ok"

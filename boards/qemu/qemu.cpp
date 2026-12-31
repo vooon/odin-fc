@@ -6,6 +6,7 @@
 #include <array>
 #include <cstdint>
 
+#include "qemu_bus.hpp"
 #include "status.hpp"
 #include "task.hpp"
 
@@ -86,7 +87,16 @@ void judge_run(void*) {
     put(rounds[0]);
     put(" ");
     put(rounds[1]);
-    const bool good = beats >= 9 && beats <= 12 && rounds[0] && rounds[1];
+    const BusTest bus = bus_test_result();
+    put(" bus ");
+    put(bus.published);
+    put(" ");
+    put(bus.woken);
+    put(" ");
+    put(bus.polled);
+    put(" ");
+    put(bus.calls);
+    const bool good = beats >= 9 && beats <= 12 && rounds[0] && rounds[1] && bus.good();
     put(good ? "\nPASS\n" : "\nFAIL\n");
     quit(good ? 0 : 1);
 }
@@ -96,7 +106,8 @@ void judge_run(void*) {
 void selftest_start() {
     fpu_a.start("fpu-a", 1, fpu_run, reinterpret_cast<void*>(0));
     fpu_b.start("fpu-b", 1, fpu_run, reinterpret_cast<void*>(1));
-    judge.start("judge", 2, judge_run);
+    bus_test_start();
+    judge.start("judge", 4, judge_run);
 }
 
 void odin::halt(const Fault& fault) {

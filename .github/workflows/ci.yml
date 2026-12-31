@@ -34,3 +34,18 @@ jobs:
         with:
           name: firmware
           path: build/*/firmware.itb
+
+  bus:
+    runs-on: ubuntu-latest
+    # Fedora 45 ships GCC 16.2, the compiler the project is built with.
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - name: Install tools
+        run: >-
+          dnf install -y --setopt=install_weak_deps=False
+          gcc-c++ libtsan libasan libubsan git-core python3 uv
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Test the topic bus
+        run: tests/bus.sh

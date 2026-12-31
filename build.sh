@@ -20,7 +20,6 @@ cd "$(dirname "$0")"
 build() { # board; runs in the container
 	board=$1
 	out=build/$board
-	make -s -C firmware/dshot-core
 	cmake -G Ninja -S firmware/rtcore -B "$out" \
 		-DCMAKE_TOOLCHAIN_FILE="$PWD/firmware/rtcore/toolchain.cmake" \
 		-DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
@@ -44,11 +43,23 @@ boards() {
 
 if [ "${1:-}" = --inside ]; then
 	mkdir -p build
+	make -s -C firmware/dshot-core
 	if [ "$2" = test ]; then
+		# All boards at once; each speaks when it has finished.
 		for b in $(boards); do
-			build "$b"
-			tests/fit.sh "build/$b/firmware.itb" "build/$b/rtcore.bin" "$(cat "build/$b/board.txt")"
+			(
+				set -e
+				build "$b"
+				tests/fit.sh "build/$b/firmware.itb" "build/$b/rtcore.bin" "$(cat "build/$b/board.txt")"
+			) > "build/$b.test.log" 2>&1 &
+			pids="${pids:-} $!:$b"
 		done
+		failed=
+		for p in $pids; do
+			wait "${p%%:*}" || failed="$failed ${p#*:}"
+			cat "build/${p#*:}.test.log"
+		done
+		[ -z "$failed" ] || { echo "build.sh: failed:$failed" >&2; exit 1; }
 		tests/qemu.sh build/qemu
 	else
 		build "$2"
@@ -63,8 +74,8 @@ list) boards; exit ;;
 shell | test) ;;
 *) [ -f "boards/$what/board.cmake" ] || { echo "build.sh: no board '$what'; there are:" >&2; boards >&2; exit 1; } ;;
 esac
-if [ ! -f third_party/freertos-kernel/tasks.c ]; then
-	echo "build.sh: FreeRTOS is missing; run: git submodule update --init" >&2
+if [ ! -f third_party/freertos-kernel/tasks.c ] || [ ! -d third_party/eigen/Eigen ]; then
+	echo "build.sh: FreeRTOS or Eigen is missing; run: git submodule update --init" >&2
 	exit 1
 fi
 
@@ -101,6 +112,7 @@ else
 	set -- ./build.sh --inside "$what"
 fi
 # shellcheck disable=SC2086 # the options are meant to be split
-exec "$ODIN_RUNTIME" run --rm $tty $user -e HOME=/tmp -v "$PWD":/work -w /work \
+exec "$ODIN_RUNTIME" run --rm $tty $user -e HOME=/tmp \
+	-e UV_CACHE_DIR=/work/build/uv-cache -e UV_PROJECT_ENVIRONMENT=/work/build/venv-container -v "$PWD":/work -w /work \
 	-e ODIN_VERSION="$version" -e ODIN_COMMIT="$commit" -e ODIN_BRANCH="$branch" \
 	-e ODIN_COMMIT_TIME="$time" -e ODIN_MODIFIED="$modified" "$ODIN_BUILDER" "$@"

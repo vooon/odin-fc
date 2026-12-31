@@ -24,6 +24,7 @@ git submodule update --init
 ./build.sh                # the Milk-V Duo 256M
 ./build.sh protos-r1      # another board, see boards/
 ./build.sh test           # every board, the FIT, the firmware under QEMU
+tests/bus.sh              # the topic bus on the PC; needs uv and GCC 16 with its sanitizers
 make -C firmware/dshot-core test    # the 8051's program in its simulator; needs SDCC and Go
 ```
 
@@ -39,9 +40,14 @@ the identity of the build. `tools/mkfit.sh` makes it.
 | `boards/<board>/` | What differs between boards: timer, name, and **which motor is on which DShot line** (`board.hpp`) |
 | `boards/qemu/` | The board of the tests, with the self-test |
 | `lib/dshot/` | DShot frames, port patterns and the motor map; no hardware access |
+| `lib/bus/` | [The topic bus](lib/bus/README.md): topics and services between tasks, later also between processes and the cores |
+| `lib/math/` | Eigen on the vectors of the messages, without copying |
+| `msg/` | Messages shared by everything: vectors, quaternions, matrices |
+| `tools/busgen/` | Generator: messages, services and the wiring file to C++ |
 | `firmware/` | Programs for the two processors |
 | `third_party/freertos-kernel/` | FreeRTOS, unchanged, at a release tag |
-| `tests/` | Tests of the FIT and of the firmware under QEMU |
+| `third_party/eigen/` | Eigen, unchanged, at a release tag |
+| `tests/` | Tests of the FIT, of the firmware under QEMU and of the bus on a PC |
 
 ## Watching the firmware
 
@@ -53,5 +59,5 @@ whose heartbeat moves.
 
 ## Licence
 
-Apache-2.0. FreeRTOS is under the MIT licence. See also
+Apache-2.0. FreeRTOS is under the MIT licence, Eigen under the MPL 2.0. See also
 [ETHICAL_USE.md](ETHICAL_USE.md).
