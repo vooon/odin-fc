@@ -6,7 +6,8 @@ is a separate project, [odin-os](https://github.com/vooon/odin-os).
 
 **State:** a skeleton. The firmware of the real-time core starts, keeps a
 heartbeat and records its faults; it drives no pin yet. It passes its tests
-under QEMU and has not run on a board. Nothing here flies.
+under QEMU and runs on the Milk-V Duo 256M, started from the image of
+`odin-os`, which packages it. Nothing here flies.
 
 | Processor of the SG2002 | Runs | Source |
 | --- | --- | --- |
