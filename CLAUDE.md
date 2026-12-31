@@ -28,7 +28,8 @@ are and how to build and test them.
 - Never write to a board's storage without the owner's explicit go-ahead.
 - State whether something is measured, tested in simulation, read or assumed.
 - Our code is Apache-2.0, with an SPDX header in every file. GPL projects
-  (ArduPilot, Betaflight, Bluejay) are for reading: take ideas, no code.
+  (ArduPilot, Betaflight, Bluejay) and Flix, which has no licence, are for
+  reading: take ideas, no code.
 - No bench notes, internal hostnames or vendor documents in here.
 
 ## Next, in the order the owner gave (2026-12-30)
